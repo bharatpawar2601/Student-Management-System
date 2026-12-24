@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="sms.css" />
+</head>
+<body>
+
+  <!-- ===================== AUTH VIEW (LOGIN & REGISTER) ===================== -->
+  <div id="authView" class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-hero">
+        <img class="auth-hero-img" src="login-campus.jpg" alt="University students collaborating in campus atrium" />
+        <div class="auth-hero-top">
+          <div class="brand-mark">
+            <div class="brand-icon" data-icon="cap"></div>
+            <span id="authBrandName">Student Management System</span>
+          </div>
+        </div>
+        <div class="auth-hero-bottom">
+          <h2>Unified academic portal for students, faculty &amp; leadership.</h2>
+          <p>Register or sign in with your real credentials to manage records, track marks and attendance, view analytics, and sync live across browser tabs.</p>
+          <div class="hero-features">
+            <div class="hero-pill">
+              <strong id="authStatUsers" class="tabular">0</strong>
+              <span>Accounts</span>
+            </div>
+            <div class="hero-pill">
+              <strong id="authStatStudents" class="tabular">0</strong>
+              <span>Students</span>
+            </div>
+            <div class="hero-pill">
+              <strong id="authStatCourses" class="tabular">0</strong>
+              <span>Courses</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-panel-header">
+          <div>
+            <h1 id="authHeading">Sign in to your account</h1>
+            <p class="auth-subtitle" id="authSubheading">Access your portal as Student, Faculty, or Admin / Principal.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-icon" id="authThemeBtn" aria-label="Toggle theme" title="Toggle Dark/Light Theme"></button>
+        </div>
+
+        <div class="auth-tabs" id="authTabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" role="tab" class="auth-tab active" data-auth-tab="login" aria-selected="true">Sign In</button>
+          <button type="button" role="tab" class="auth-tab" data-auth-tab="register" aria-selected="false">Register</button>
+        </div>
+
+        <div id="authError" class="auth-error hidden" role="alert"></div>
+        <div id="authInfo" class="auth-info hidden" role="status"></div>
+
+        <!-- SIGN IN FORM -->
+        <form id="loginForm" autocomplete="on">
+          <div class="field">
+            <label for="loginRoleHint">Account Type (optional filter)</label>
+            <select id="loginRoleHint" class="input">
+              <option value="any">Auto-detect from email</option>
+              <option value="student">Student</option>
+              <option value="teacher">Faculty</option>
+              <option value="admin">Admin / Principal</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="loginEmail">Email Address *</label>
+            <input type="email" id="loginEmail" class="input" placeholder="name@institution.edu" required />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password *</label>
+            <div class="input-wrap">
+              <input type="password" id="loginPassword" class="input has-right-btn" placeholder="Enter your password" required />
+              <button type="button" class="pw-toggle" data-toggle-pw="loginPassword" aria-label="Show password"></button>
+            </div>
+          </div>
+          <div class="auth-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" checked />
+              <span>Keep me signed in</span>
+            </label>
+            <span class="sec-note"><span data-icon="lock"></span> SHA-256 Protected</span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          <p class="auth-switch-hint">
+            New user? <button type="button" class="link-btn" id="goRegisterBtn">Create an account</button>
+          </p>
+        </form>
+
+        <!-- REGISTER FORM (STUDENT / FACULTY / ADMIN & PRINCIPAL) -->
+        <form id="registerForm" class="hidden" autocomplete="off">
+          <div class="field">
+            <label>Select Account Role *</label>
+            <div class="role-selector" role="radiogroup" aria-label="Select account role">
+              <label class="role-option active">
+                <input type="radio" name="regRole" value="student" checked />
+                <span class="role-ico" data-icon="user"></span>
+                <strong>Student</strong>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="regRole" value="teacher" />
+                <span class="role-ico" data-icon="book"></span>
+                <strong>Faculty</strong>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="regRole" value="admin" />
+                <span class="role-ico" data-icon="shield"></span>
+                <strong>Admin / Principal</strong>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="regName">Full Name *</label>
+              <input type="text" id="regName" class="input" placeholder="Enter full name" required />
+            </div>
+            <div class="field">
+              <label for="regPhone">Phone Number</label>
+              <input type="tel" id="regPhone" class="input" placeholder="Enter phone number" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="regEmail">Email Address *</label>
+            <input type="email" id="regEmail" class="input" placeholder="Enter email address" required />
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="regPassword">Password *</label>
+              <div class="input-wrap">
+                <input type="password" id="regPassword" class="input has-right-btn" placeholder="Min. 6 characters" minlength="6" required />
+                <button type="button" class="pw-toggle" data-toggle-pw="regPassword" aria-label="Show password"></button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="regConfirm">Confirm Password *</label>
+              <div class="input-wrap">
+                <input type="password" id="regConfirm" class="input has-right-btn" placeholder="Re-enter password" minlength="6" required />
+                <button type="button" class="pw-toggle" data-toggle-pw="regConfirm" aria-label="Show password"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student-Specific Fields -->
+          <div id="regStudentFields">
+            <div class="form-grid">
+              <div class="field">
+                <label for="regRoll">Roll Number *</label>
+                <input type="number" id="regRoll" class="input" placeholder="e.g. 101" min="1" />
+              </div>
+              <div class="field">
+                <label for="regAge">Age *</label>
+                <input type="number" id="regAge" class="input" placeholder="e.g. 20" min="5" max="100" />
+              </div>
+              <div class="field">
+                <label for="regCourse">Course / Branch *</label>
+                <input type="text" id="regCourse" class="input" list="courseSuggestions" placeholder="e.g. CSE, IT, B.Com" />
+              </div>
+              <div class="field">
+                <label for="regSemester">Semester *</label>
+                <select id="regSemester" class="input">
+                  <option value="">Select semester</option>
+                  <option value="1">Semester 1</option><option value="2">Semester 2</option>
+                  <option value="3">Semester 3</option><option value="4">Semester 4</option>
+                  <option value="5">Semester 5</option><option value="6">Semester 6</option>
+                  <option value="7">Semester 7</option><option value="8">Semester 8</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Faculty-Specific Fields -->
+          <div id="regFacultyFields" class="hidden">
+            <div class="form-grid">
+              <div class="field">
+                <label for="regFacultyDept">Department / Subject *</label>
+                <input type="text" id="regFacultyDept" class="input" list="courseSuggestions" placeholder="e.g. Computer Science" />
+              </div>
+              <div class="field">
+                <label for="regFacultyId">Faculty ID</label>
+                <input type="text" id="regFacultyId" class="input" placeholder="Optional ID" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="regFacultyTitle">Designation</label>
+              <input type="text" id="regFacultyTitle" class="input" placeholder="e.g. Assistant Professor, HOD" />
+            </div>
+          </div>
+
+          <!-- Admin / Principal-Specific Fields -->
+          <div id="regAdminFields" class="hidden">
+            <div class="field">
+              <label for="regInstitution">Institution / College Name *</label>
+              <input type="text" id="regInstitution" class="input" placeholder="Enter college or school name" />
+            </div>
+            <div class="field">
+              <label for="regAdminTitle">Designation / Department *</label>
+              <input type="text" id="regAdminTitle" class="input" placeholder="e.g. Principal, Dean, Administrator" />
+            </div>
+          </div>
+
+          <!-- Blank Photo Upload (User Adds Their Own Photo) -->
+          <div class="field">
+            <label>Profile Photo <span class="opt-tag">(Optional — blank until you upload)</span></label>
+            <div class="photo-picker-row">
+              <div id="regPhotoPreview" class="avatar-slot avatar-slot-md"></div>
+              <div class="photo-actions">
+                <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                  <span data-icon="upload"></span> Upload Photo
+                  <input type="file" id="regPhotoInput" accept="image/*" hidden />
+                </label>
+                <button type="button" class="btn btn-soft-danger btn-sm hidden" id="regPhotoRemoveBtn">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Create Account &amp; Sign In</button>
+          <p class="auth-switch-hint">
+            Already registered? <button type="button" class="link-btn" id="goLoginBtn">Sign in here</button>
+          </p>
+        </form>
+
+        <div class="auth-footer-note">
+          All login info and records are stored persistently in your browser from user input only. No pre-filled or default profile photos are added.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN APP VIEW ===================== -->
+  <div id="appView" class="app-shell hidden">
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark brand-mark-sm">
+          <div class="brand-icon brand-icon-sm" data-icon="cap"></div>
+          <span class="brand-name" id="sidebarBrandName">Student Portal</span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon-sm menu-btn" id="closeSidebarBtn" aria-label="Close menu"></button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Main navigation"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip" id="sidebarUserCard" role="button" tabindex="0" title="Edit profile, photo & password">
+          <div id="sidebarUserAvatar" class="avatar-slot avatar-slot-sm"></div>
+          <div class="user-chip-info">
+            <strong id="sidebarUserName">User</strong>
+            <span id="sidebarUserRole">Role</span>
+          </div>
+          <span class="chip-gear" data-icon="settings"></span>
+        </div>
+        <button type="button" class="btn btn-soft-danger btn-sm" id="logoutBtn" style="width:100%;">
+          <span data-icon="logout"></span> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn btn-ghost btn-icon menu-btn" id="openSidebarBtn" aria-label="Open menu"></button>
+          <div class="page-title-wrap">
+            <h2 id="pageTitle">Dashboard</h2>
+            <p id="pageSubtitle">Real-time academic overview</p>
+          </div>
+        </div>
+
+        <div class="topbar-center hidden" id="topbarSearchWrap">
+          <div class="search-box search-box-compact">
+            <span class="search-icon" data-icon="search"></span>
+            <input type="search" id="globalSearchInput" class="search-input" placeholder="Search students by name, roll, or course..." aria-label="Global student search" />
+            <kbd class="search-kbd">Ctrl K</kbd>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="live-pill" id="liveSyncPill" title="Synced across all open browser tabs in real time">
+            <span class="pulse-dot"></span>
+            <span class="live-text">Live Sync</span>
+          </div>
+          <div class="clock-pill tabular" id="liveClock">--:--:--</div>
+          <div class="notif-wrap">
+            <button type="button" class="btn btn-ghost btn-icon" id="notifBellBtn" aria-label="Announcements" title="Announcements">
+              <span data-icon="bell"></span>
+              <span class="notif-dot hidden" id="notifDot">0</span>
+            </button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-icon" id="themeToggleBtn" aria-label="Toggle theme" title="Toggle Dark/Light Mode"></button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent"></main>
+    </div>
+  </div>
+
+  <datalist id="courseSuggestions">
+    <option value="CSE"></option>
+    <option value="IT"></option>
+    <option value="ENTC"></option>
+    <option value="Mechanical"></option>
+    <option value="AI & DS"></option>
+    <option value="Civil"></option>
+    <option value="Electrical"></option>
+    <option value="BCA"></option>
+    <option value="MCA"></option>
+    <option value="B.Sc"></option>
+    <option value="B.Com"></option>
+  </datalist>
+
+  <div id="modalHost"></div>
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="sms.js"></script>
+</body>
+</html>
